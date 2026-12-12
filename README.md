@@ -38,3 +38,4 @@ No environment variables are required. See `.env.example`.
 cd social-desk
 npm install
 npm run build
+npm run build
