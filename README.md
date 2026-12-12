@@ -35,3 +35,6 @@ Generated drafts are marked `Needs approval`. The user must explicitly approve a
 - `src/app`: dashboard UI, layout and styles.
 
 No environment variables are required. See `.env.example`.
+cd social-desk
+npm install
+npm run build
