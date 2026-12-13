@@ -1,36 +1,44 @@
 # Social Desk
 
-A responsive social media manager dashboard built with Next.js App Router, TypeScript and Tailwind CSS. The visual system follows the creator screens from the supplied Google Stitch export (PulseFlow Creator Studio).
+A responsive AI-assisted social media command center for small businesses and creators. Built with Next.js App Router, TypeScript, and Tailwind CSS, following the **Phantom Command** design system from the supplied Google Stitch export.
 
 ## Run locally
+
 ```bash
 npm install
 npm run dev
 ```
+
 Open http://localhost:3000.
 
 ## Production build
+
 ```bash
 npm run build
 npm start
 ```
 
 ## Screens
-- **Overview** — reach, engagement, upcoming content and trend shortcuts.
-- **Trend Research** — searchable sample trend feed with loading, empty and retryable error states.
-- **Post Composer** — editable LinkedIn, Instagram, X and YouTube Shorts drafts side by side, plus a styled AI image placeholder and visible prompt.
-- **Content Calendar** — weekly schedule, approval queue and configurable automation suggestions.
-- **Analytics** — sample metrics, performance chart and channel comparisons.
-- **Connect Accounts** — sample authorization dialogs; no real passwords, OAuth or external calls.
+
+- **Overview** — workspace KPIs, performance, upcoming content, and trend highlights.
+- **Trend Research** — searchable sample trends with loading, empty, and retryable error states.
+- **Post Composer** — one idea adapted into editable LinkedIn, Instagram, X, and YouTube Shorts drafts, with an AI-style image placeholder and visible prompt.
+- **Content Calendar** — scheduled content, approval queue, and configurable automation rules.
+- **Analytics** — sample reach, engagement, channel comparisons, and best-time insights.
+- **Connect Accounts** — clearly labelled sample authorization dialogs; no real passwords or external sign-in.
 
 ## Approval workflow
-Drafts are saved as **Needs approval**. The user must explicitly select **Approve & schedule** before a post changes to **Scheduled**. The approval rule is always on. No automatic publishing occurs.
+
+New posts enter **Needs approval**. Approval changes the post to **Draft** with an approved flag. The user then takes a separate **Schedule** action to move it to **Scheduled**. No automatic publishing occurs.
 
 ## Architecture
-- `src/data/mock.ts` — all trend, account, post and analytics sample data.
-- `src/lib/ai.ts` — async mock trend research, per-platform draft generation and image placeholder generation.
-- `src/app/page.tsx` — dashboard UI and local interaction state.
-- `src/app/globals.css` — Stitch-aligned visual tokens and responsive component styles.
-- `DESIGN_SYSTEM.md` — design token reference.
 
-No environment variables are required. The `.env.example` file is intentionally empty of secrets.
+- `src/data/mock.ts` — sample trends, accounts, scheduled posts, and analytics.
+- `src/lib/ai.ts` — local asynchronous trend research, per-platform draft generation, and image placeholder simulation.
+- `src/app/page.tsx` — dashboard screens and local interaction state.
+- `src/app/globals.css` — Phantom dark design tokens and responsive component styling.
+- `DESIGN_SYSTEM.md` — imported Stitch design-system reference.
+
+No environment variables or real API calls are required. The `.env.example` file is included for future integrations.
+
+All demo data and connection state are local and reset on refresh.
