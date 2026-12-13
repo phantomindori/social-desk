@@ -1,41 +1,36 @@
 # Social Desk
 
-A responsive social media command center built with Next.js App Router, TypeScript and Tailwind CSS. Uses local sample data and simulated AI helpers only; no social-network or AI API calls.
+A responsive social media manager dashboard built with Next.js App Router, TypeScript and Tailwind CSS. The visual system follows the creator screens from the supplied Google Stitch export (PulseFlow Creator Studio).
 
 ## Run locally
-
 ```bash
 npm install
 npm run dev
 ```
-
 Open http://localhost:3000.
 
-## Build
-
+## Production build
 ```bash
 npm run build
 npm start
 ```
 
 ## Screens
-- Overview — reach, engagement, channel health and upcoming posts.
-- Research — searchable sample trend feed.
-- Composer — editable LinkedIn, Instagram, X and YouTube Shorts drafts plus a styled image placeholder and prompt.
-- Calendar — monthly planning, approval queue and automation rules.
-- Analytics — sample reach and channel performance.
-- Connections — simulated sign-in only; never enter real passwords.
+- **Overview** — reach, engagement, upcoming content and trend shortcuts.
+- **Trend Research** — searchable sample trend feed with loading, empty and retryable error states.
+- **Post Composer** — editable LinkedIn, Instagram, X and YouTube Shorts drafts side by side, plus a styled AI image placeholder and visible prompt.
+- **Content Calendar** — weekly schedule, approval queue and configurable automation suggestions.
+- **Analytics** — sample metrics, performance chart and channel comparisons.
+- **Connect Accounts** — sample authorization dialogs; no real passwords, OAuth or external calls.
 
-## Approval rule
-Generated drafts are marked `Needs approval`. The user must explicitly approve a draft before it becomes `Scheduled`. No automatic publishing occurs.
+## Approval workflow
+Drafts are saved as **Needs approval**. The user must explicitly select **Approve & schedule** before a post changes to **Scheduled**. The approval rule is always on. No automatic publishing occurs.
 
 ## Architecture
-- `src/data/mock.ts`: trends, accounts, posts and analytics fixtures.
-- `src/lib/ai.ts`: replaceable async mock research, copy and image functions.
-- `src/app`: dashboard UI, layout and styles.
+- `src/data/mock.ts` — all trend, account, post and analytics sample data.
+- `src/lib/ai.ts` — async mock trend research, per-platform draft generation and image placeholder generation.
+- `src/app/page.tsx` — dashboard UI and local interaction state.
+- `src/app/globals.css` — Stitch-aligned visual tokens and responsive component styles.
+- `DESIGN_SYSTEM.md` — design token reference.
 
-No environment variables are required. See `.env.example`.
-cd social-desk
-npm install
-npm run build
-npm run build
+No environment variables are required. The `.env.example` file is intentionally empty of secrets.
