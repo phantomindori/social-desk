@@ -112,8 +112,14 @@ export default function Home() {
 
   function approvePost(id: string) {
     setPosts(current => current.map(post => post.id === id
+      ? { ...post, status: "Draft" as Status, approved: true } : post));
+    flash("Approved. Review the calendar and schedule it when ready.");
+  }
+
+  function schedulePost(id: string) {
+    setPosts(current => current.map(post => post.id === id && post.approved
       ? { ...post, status: "Scheduled" as Status } : post));
-    flash("Approved. Your post is now scheduled.");
+    flash("Approved post scheduled.");
   }
 
   function renderEmpty(title: string, body: string, action?: React.ReactNode) {
@@ -205,11 +211,11 @@ export default function Home() {
           <div className="calendar-grid">{["MON · 14","TUE · 15","WED · 16","THU · 17","FRI · 18","SAT · 19","SUN · 20"].map((day, index) => {
             const date = "2026-12-" + String(index + 14).padStart(2, "0");
             const dayPosts = posts.filter(post => post.date === date);
-            return <div className="calendar-day" key={day}><div className="calendar-day-head">{day}</div>{dayPosts.length === 0 ? <div className="calendar-empty">No posts</div> : dayPosts.map(post => { const Icon = platformIcon(post.platform); return <div className="calendar-post" key={post.id}><div className="calendar-post-top"><Icon size={14}/><StatusBadge status={post.status}/></div><b>{post.title}</b><small><Clock3 size={12}/> 09:30 AM</small>{post.status === "Needs approval" && <button onClick={() => approvePost(post.id)}>Approve & schedule</button>}</div>; })}</div>;
+            return <div className="calendar-day" key={day}><div className="calendar-day-head">{day}</div>{dayPosts.length === 0 ? <div className="calendar-empty">No posts</div> : dayPosts.map(post => { const Icon = platformIcon(post.platform); return <div className="calendar-post" key={post.id}><div className="calendar-post-top"><Icon size={14}/><StatusBadge status={post.status}/></div><b>{post.title}</b><small><Clock3 size={12}/> 09:30 AM</small>{post.status === "Needs approval" && <button onClick={() => approvePost(post.id)}>Approve</button>}{post.status === "Draft" && post.approved && <button onClick={() => schedulePost(post.id)}>Schedule</button>}</div>; })}</div>;
           })}</div>
           <div className="calendar-lower">
             <section className="surface-card approval-queue"><div className="card-heading"><div><h2>Approval queue</h2><p>Nothing moves to Scheduled without your sign-off.</p></div><span className="count-chip">{pending.length} waiting</span></div>
-              {pending.length === 0 ? renderEmpty("All caught up", "There are no posts waiting for your approval.") : pending.map(post => { const Icon = platformIcon(post.platform); return <div className="approval-row" key={post.id}><span className="platform-mark"><Icon size={17}/></span><div className="post-summary"><b>{post.title}</b><span>{post.platform} · Proposed {post.date}</span></div><button className="button button-primary" onClick={() => approvePost(post.id)}><Check size={15}/> Approve & schedule</button></div>; })}
+              {pending.length === 0 ? renderEmpty("All caught up", "There are no posts waiting for your approval.") : pending.map(post => { const Icon = platformIcon(post.platform); return <div className="approval-row" key={post.id}><span className="platform-mark"><Icon size={17}/></span><div className="post-summary"><b>{post.title}</b><span>{post.platform} · Proposed {post.date}</span></div><button className="button button-primary" onClick={() => approvePost(post.id)}><Check size={15}/> Approve</button></div>; })}
               {scheduled.length > 0 && <div className="queue-foot"><CheckCircle2 size={15}/>{scheduled.length} approved and scheduled</div>}
             </section>
             <section className="surface-card automation-card"><div className="card-heading"><div><h2>Automation rules</h2><p>Helpful defaults. You stay in control.</p></div><Zap size={19}/></div>
