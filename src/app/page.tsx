@@ -8,7 +8,7 @@ import {
   Search, Send, ShieldCheck, Sparkles, TrendingUp, Users, X, Youtube, Zap
 } from "lucide-react";
 import {
-  accounts as initialAccounts, analytics, seedPosts, trends,
+  accounts as initialAccounts, analytics, automationRules, seedPosts, trends,
   type Platform, type Status
 } from "@/data/mock";
 import { generateDrafts, generateImage, researchTrends } from "@/lib/ai";
@@ -34,7 +34,7 @@ const platformIcon = (platform: string) => {
 };
 
 function StatusBadge({ status }: { status: Status }) {
-  return <span className={"status status-" + status.toLowerCase().replaceAll(" ", "-")}>{status}</span>;
+  return <span className={"status status-" + status.toLowerCase().replace(/ /g, "-")}>{status}</span>;
 }
 
 function SectionTitle({ eyebrow, title, description, action }: {
@@ -68,9 +68,10 @@ export default function Home() {
   const [imageReady, setImageReady] = useState(false);
   const [loading, setLoading] = useState("");
   const [error, setError] = useState("");
+  const [errorAction, setErrorAction] = useState<"research" | "compose" | "image">("research");
   const [modal, setModal] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
-  const [rules, setRules] = useState({ bestTime: true, spacing: true, approval: true });
+  const [rules, setRules] = useState({ bestTime: automationRules[0].enabled, spacing: automationRules[1].enabled, approval: automationRules[2].enabled });
   const [calendarWeek, setCalendarWeek] = useState("Dec 14 – Dec 20, 2026");
   const [period, setPeriod] = useState("7 days");
   const connectedCount = channels.filter(c => c.connected).length;
@@ -82,21 +83,21 @@ export default function Home() {
   async function runResearch() {
     setLoading("research"); setError("");
     try { setFound(await researchTrends(query)); }
-    catch { setError("We couldn't refresh trend signals. Check your query and try again."); }
+    catch { setErrorAction("research"); setError("We couldn't refresh trend signals. Check your query and try again."); }
     finally { setLoading(""); }
   }
 
   async function runComposer() {
     setLoading("compose"); setError("");
     try { setDrafts(await generateDrafts(idea)); setImageReady(false); }
-    catch { setError("Draft generation ran into a problem. Please try again."); }
+    catch { setErrorAction("compose"); setError("Draft generation ran into a problem. Please try again."); }
     finally { setLoading(""); }
   }
 
   async function runImage() {
     setLoading("image"); setError("");
     try { await generateImage(prompt); setImageReady(true); }
-    catch { setError("The visual preview couldn't be created. Please retry."); }
+    catch { setErrorAction("image"); setError("The visual preview couldn't be created. Please retry."); }
     finally { setLoading(""); }
   }
 
@@ -152,7 +153,7 @@ export default function Home() {
       </header>
       <div className="page-content">
         {notice && <div className="toast"><CheckCircle2 size={17}/>{notice}<button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
-        {error && <div className="error-banner"><AlertCircle size={18}/><span>{error}</span><button onClick={() => { if (page === "Research") runResearch(); else if (page === "Composer") runComposer(); else runImage(); }}>Try again</button></div>}
+        {error && <div className="error-banner"><AlertCircle size={18}/><span>{error}</span><button onClick={() => { if (errorAction === "research") runResearch(); else if (errorAction === "compose") runComposer(); else runImage(); }}>Try again</button></div>}
 
         {page === "Overview" && <>
           <SectionTitle eyebrow="SUNDAY · DECEMBER 13, 2026" title="Good afternoon, Maya." description="Your content is moving. Here's the latest across your social channels." action={<button className="button button-primary" onClick={() => setPage("Composer")}><Plus size={17}/> Create content</button>}/>
