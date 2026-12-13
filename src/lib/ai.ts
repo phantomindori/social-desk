@@ -23,5 +23,5 @@ export async function generateDrafts(idea: string): Promise<{ platform: Platform
 export async function generateImage(prompt: string) {
   await wait(500);
   if (prompt.toLowerCase().includes("[error]")) throw new Error("Sample image error");
-  return { prompt, style: "PulseFlow editorial", placeholder: true as const };
+  return { prompt, style: "Phantom editorial", placeholder: true as const };
 }
