@@ -15,7 +15,7 @@ export const accounts = [
   { id: "youtube", name: "YouTube Shorts", handle: "Brew & Bloom", connected: false }
 ];
 
-export const seedPosts: { id: string; title: string; platform: Platform; status: Status; date: string; body: string }[] = [
+export const seedPosts: { id: string; title: string; platform: Platform; status: Status; date: string; body: string; approved?: boolean }[] = [
   { id: "1", title: "3 AI workflows saving our team time", platform: "LinkedIn", status: "Scheduled", date: "2026-12-14", body: "Small teams don't need more tools. They need better workflows." },
   { id: "2", title: "A peek behind the process", platform: "Instagram", status: "Needs approval", date: "2026-12-16", body: "The best part of building a brand? The messy middle." },
   { id: "3", title: "One tiny change, better content", platform: "X", status: "Draft", date: "2026-12-18", body: "Keep the idea, change the format." },
