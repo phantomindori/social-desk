@@ -71,7 +71,7 @@ export default function Home() {
   const [errorAction, setErrorAction] = useState<"research" | "compose" | "image">("research");
   const [modal, setModal] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
-  const [rules, setRules] = useState({ bestTime: automationRules[0].enabled, spacing: automationRules[1].enabled, approval: automationRules[2].enabled });
+  const [rules, setRules] = useState<{ bestTime: boolean; spacing: boolean; approval: boolean }>({ bestTime: automationRules[0].enabled, spacing: automationRules[1].enabled, approval: automationRules[2].enabled });
   const [calendarWeek, setCalendarWeek] = useState("Dec 14 – Dec 20, 2026");
   const [period, setPeriod] = useState("7 days");
   const connectedCount = channels.filter(c => c.connected).length;
