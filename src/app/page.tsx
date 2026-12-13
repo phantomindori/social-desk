@@ -136,8 +136,8 @@ export default function Home() {
   return <div className="app-shell">
     <aside className="sidebar">
       <div className="brand-lockup">
-        <div className="brand-mark">PF</div>
-        <div><div className="brand-name">PulseFlow</div><div className="brand-caption">CREATOR STUDIO</div></div>
+        <div className="brand-mark">SD</div>
+        <div><div className="brand-name">Social Desk</div><div className="brand-caption">SOCIAL COMMAND</div></div>
       </div>
       <div className="sidebar-label">WORKSPACE</div>
       <nav className="nav-list">
@@ -148,14 +148,14 @@ export default function Home() {
       </nav>
       <div className="sidebar-bottom">
         <div className="plan-card"><div className="plan-icon"><Sparkles size={17}/></div><b>Make every idea count</b><p>Turn one spark into a consistent content rhythm.</p><button onClick={() => setPage("Composer")}>Create a post <ChevronRight size={14}/></button></div>
-        <div className="profile-row"><div className="avatar">MP</div><div className="profile-copy"><b>Maya Patel</b><span>Brew & Bloom Co.</span></div><ChevronDown size={15}/></div>
+        <div className="profile-row"><div className="avatar">NS</div><div className="profile-copy"><b>Studio Admin</b><span>Northstar Studio</span></div><ChevronDown size={15}/></div>
       </div>
     </aside>
 
     <main className="main-area">
       <header className="topbar">
         <div className="breadcrumb"><span>Workspace</span><ChevronRight size={14}/><b>{page}</b></div>
-        <div className="topbar-right"><span className="connection-summary"><span className="online-dot"/>{connectedCount} of 4 channels connected</span><button className="icon-button" aria-label="Notifications"><AlertCircle size={18}/></button><div className="avatar small">MP</div></div>
+        <div className="topbar-right"><span className="connection-summary"><span className="online-dot"/>{connectedCount} of 4 channels connected</span><button className="icon-button" aria-label="Notifications"><AlertCircle size={18}/></button><div className="avatar small">NS</div></div>
       </header>
       <div className="page-content">
         {notice && <div className="toast"><CheckCircle2 size={17}/>{notice}<button onClick={() => setNotice("")} aria-label="Dismiss"><X size={15}/></button></div>}
@@ -245,7 +245,7 @@ export default function Home() {
           <div className="hint-card"><AlertCircle size={18}/><span>Connections are simulated locally for preview purposes. Publishing and OAuth are not enabled.</span></div>
         </>}
       </div>
-      <footer className="footer"><span>© 2026 PulseFlow Social Manager</span><span>Sample workspace · Manual approval enabled</span></footer>
+      <footer className="footer"><span>© 2026 Social Desk Social Manager</span><span>Sample workspace · Manual approval enabled</span></footer>
     </main>
 
     {modal && <div className="modal-backdrop" onClick={() => setModal(null)}><div className="modal-card" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-labelledby="modal-title">
